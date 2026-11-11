@@ -1,0 +1,194 @@
+﻿<Page x:Class="RED.View.ConfigEditWindow1"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:RED.View" xmlns:fa5="http://schemas.fontawesome.com/icons/"
+        mc:Ignorable="d" Title="Edit Configuration" Width="600" Height="700" Background="#E5ECF2">
+    <Grid Margin="32" Background="#E5ECF2">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- Header -->
+            <RowDefinition Height="Auto"/>
+            <!-- Directories Section -->
+            <RowDefinition Height="Auto"/>
+            <!-- Retention Section -->
+            <RowDefinition Height="*"/>
+            <!-- Spacer -->
+            <RowDefinition Height="Auto"/>
+            <!-- Buttons -->
+        </Grid.RowDefinitions>
+
+        <Grid.Resources>
+            <!-- Modern Colors -->
+            <SolidColorBrush x:Key="LabelMuted" Color="#1E293B"/>
+            <SolidColorBrush x:Key="BorderLight" Color="#F1F5F9"/>
+            <SolidColorBrush x:Key="RioBlue" Color="#2563EB"/>
+
+            <!-- Shared Text Style for Labels -->
+            <Style x:Key="FieldLabelStyle" TargetType="TextBlock">
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Foreground" Value="#1E293B"/>
+            </Style>
+
+            <!-- Modern Border for Rows -->
+            <Style x:Key="RowBorderStyle" TargetType="Border">
+                <Setter Property="Padding" Value="16,20"/>
+                <Setter Property="CornerRadius" Value="8"/>
+            </Style>
+
+            <!-- ToggleSwitch Style (Simplified version of the image switch) -->
+            <Style x:Key="ModernSwitchStyle" TargetType="ToggleButton">
+                <Setter Property="Width" Value="44"/>
+                <Setter Property="Height" Value="24"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ToggleButton">
+                            <Border x:Name="Background" Background="#D60057" CornerRadius="12">
+                                <Ellipse x:Name="Dot" Fill="White" HorizontalAlignment="Left" Width="18" Height="18" Margin="3">
+                                    <Ellipse.RenderTransform>
+                                        <TranslateTransform X="0"/>
+                                    </Ellipse.RenderTransform>
+                                </Ellipse>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsChecked" Value="True">
+                                    <Setter TargetName="Background" Property="Background" Value="#00B140"/>
+                                    <Setter TargetName="Dot" Property="RenderTransform">
+                                        <Setter.Value>
+                                            <TranslateTransform X="20"/>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </Grid.Resources>
+
+        <!-- 1. Header Area -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,32">
+            <TextBlock Text="Configuration" FontSize="20" FontWeight="Bold" Foreground="#1E293B"/>
+            <TextBlock Text="Manage system paths and automated retention policies." Foreground="{StaticResource LabelMuted}" Margin="0,4,0,0"/>
+        </StackPanel>
+
+        <!-- 2. Directories & Environment Section -->
+        <StackPanel Grid.Row="1">
+            <TextBlock Text="DIRECTORIES &amp; ENVIRONMENT" FontSize="11" FontWeight="Bold" Foreground="{StaticResource LabelMuted}" Margin="0,0,0,12"/>
+            <Border BorderBrush="#1D1D1B" BorderThickness="1" CornerRadius="8" Background="#B2B2B2">
+                <StackPanel>
+                    <Border Style="{StaticResource RowBorderStyle}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="200"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="ETG Folder Path" Style="{StaticResource FieldLabelStyle}"/>
+                            <TextBox Grid.Column="1" x:Name="sharefolderTextBox" Text="//AUPERZNC7VS2..." IsEnabled="False" Padding="10,6" BorderBrush="#E2E8F0"/>
+                        </Grid>
+                    </Border>
+                    <Border Style="{StaticResource RowBorderStyle}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="200"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Database File Location" Style="{StaticResource FieldLabelStyle}"/>
+                            <TextBox Grid.Column="1" x:Name="dbLocTextBox" Text="//AUPERZNC7VS2.../Databases/" IsEnabled="False" Padding="10,6" BorderBrush="#E2E8F0"/>
+                        </Grid>
+                    </Border>
+                    <Border Style="{StaticResource RowBorderStyle}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="200"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Control Board" Style="{StaticResource FieldLabelStyle}"/>
+                            <ComboBox Grid.Column="1" x:Name="selControlCenter" Padding="10,6" BorderBrush="#E2E8F0" SelectionChanged="selControlCenter_SelectionChanged">
+                                <ComboBoxItem Content="TC-Supervisor"></ComboBoxItem>
+                                <ComboBoxItem Content="West"></ComboBoxItem>
+                                <ComboBoxItem Content="North"></ComboBoxItem>
+                                <ComboBoxItem Content="East"></ComboBoxItem>
+                                <ComboBoxItem Content="Dampier"></ComboBoxItem>
+                                <ComboBoxItem Content="CapeLambert"></ComboBoxItem>
+                            </ComboBox>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- 3. Retention Policies Section -->
+        <StackPanel Grid.Row="2" Margin="0,32,0,0">
+            <TextBlock Text="RETENTION POLICIES" FontSize="11" FontWeight="Bold" Foreground="{StaticResource LabelMuted}" Margin="0,0,0,12"/>
+            <Border BorderBrush="#1D1D1B" BorderThickness="1" CornerRadius="8" Background="#B2B2B2">
+                <StackPanel>
+                    <Border Style="{StaticResource RowBorderStyle}" x:Name="spDataDelActive">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="60"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="File Cleanup" FontWeight="SemiBold" Foreground="#1E293B"/>
+                                <TextBlock Text="Automatically remove backdated files" Foreground="{StaticResource LabelMuted}" FontSize="12"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,20,0">
+                                <Border BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="4" Padding="12,6">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBox x:Name="ddTextBox" BorderThickness="0" Text="90" Width="30" VerticalAlignment="Center" PreviewTextInput="NumberValidationTextBox" DataObject.Pasting="TextBox_Pasting" LostFocus="ddTextBox_LostFocus"/>
+                                        <TextBlock Text="days" Foreground="#1D1D1B" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                            <ToggleButton Grid.Column="2" x:Name="tb" Style="{StaticResource ModernSwitchStyle}" Checked="tb_Checked" Unchecked="tb_Unchecked"/>
+                        </Grid>
+                    </Border>
+                    <Border Style="{StaticResource RowBorderStyle}" BorderThickness="0" x:Name="spFileDelActive">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="60"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="Data Cleanup" FontWeight="SemiBold" Foreground="#1E293B"/>
+                                <TextBlock Text="Automatically purge backdated data entries" Foreground="{StaticResource LabelMuted}" FontSize="12"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,20,0">
+                                <Border BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="4" Padding="12,6">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBox x:Name="dcTextBox" BorderThickness="0" Text="365" Width="30" VerticalAlignment="Center" PreviewTextInput="NumberValidationTextBox" DataObject.Pasting="TextBox_Pasting" LostFocus="dcTextBox_LostFocus"/>
+                                        <TextBlock Text="days" Foreground="#1D1D1B" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                            <ToggleButton Grid.Column="2" x:Name="tbData" Style="{StaticResource ModernSwitchStyle}" Checked="tbData_Checked" Unchecked="tbData_Unchecked"/>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- 4. Footer Buttons -->
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Cancel" x:Name="btnCancel" Click="Cancel_Click" Width="100" Background="White" BorderBrush="#E2E8F0" Foreground="#475569" Margin="0,0,12,0">
+                <Button.Resources>
+                    <Style TargetType="Border">
+                        <Setter Property="CornerRadius" Value="6"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+            <Button Content="Save Configuration" x:Name="btnSave" Click="Save_Click" Width="160" Background="{StaticResource RioBlue}" Foreground="White" BorderThickness="0" FontWeight="Bold">
+                <Button.Resources>
+                    <Style TargetType="Border">
+                        <Setter Property="CornerRadius" Value="6"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+        </StackPanel>
+    </Grid>
+</Page>

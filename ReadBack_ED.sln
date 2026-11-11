@@ -1,0 +1,29 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.7.34018.315
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RED", "RED\RED.csproj", "{3B4DBEDF-ECDC-44C4-B8C4-86A05072EA4F}"
+EndProject
+Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "RED-Setup", "RED-Setup\RED-Setup.vdproj", "{CE0D58AA-C2DA-456A-85B0-6295A10EFA59}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3B4DBEDF-ECDC-44C4-B8C4-86A05072EA4F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3B4DBEDF-ECDC-44C4-B8C4-86A05072EA4F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3B4DBEDF-ECDC-44C4-B8C4-86A05072EA4F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3B4DBEDF-ECDC-44C4-B8C4-86A05072EA4F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CE0D58AA-C2DA-456A-85B0-6295A10EFA59}.Debug|Any CPU.ActiveCfg = Debug
+		{CE0D58AA-C2DA-456A-85B0-6295A10EFA59}.Release|Any CPU.ActiveCfg = Release
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {406939CA-687A-44A6-84DE-2A02D478F413}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,48 @@
+﻿<Application x:Class="RED.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:RED.View" Startup="Application_Startup"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes" ShutdownMode="OnMainWindowClose">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.Light.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.PopupBox.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesign3.Defaults.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignColors;component/Themes/Recommended/Primary/MaterialDesignColor.DeepPurple.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <local:MismatchNotify1 x:Key="MismatchNotify"/>
+        </ResourceDictionary>
+        <!--<ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                --><!-- Material Design --><!--
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.Light.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesign3.Defaults.xaml"></ResourceDictionary>
+
+                --><!--<ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/Themes.Baml"></ResourceDictionary>
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/Generic.Baml"></ResourceDictionary>-->
+
+                <!-- Material Design Colors --><!--
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignColors;component/Themes/Recommended/Primary/MaterialDesignColor.Blue.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignColors;component/Themes/MaterialDesignColor.DeepOrange.xaml"></ResourceDictionary>
+            </ResourceDictionary.MergedDictionaries>
+            <local:MismatchNotify1 x:Key="MismatchNotify"></local:MismatchNotify1>
+            --><!-- Global Font Configuration --><!--
+            <FontFamily x:Key="PrimaryFont">Segoe UI</FontFamily>
+
+            --><!-- Color Palette --><!--
+            <SolidColorBrush x:Key="PrimaryColor" Color="#005EB8"/>
+            <SolidColorBrush x:Key="SecondaryColor" Color="#EA7600"/>
+            <SolidColorBrush x:Key="ErrorColor" Color="#DC143C"/>
+            <SolidColorBrush x:Key="SuccessColor" Color="#28A745"/>
+            <SolidColorBrush x:Key="WarningColor" Color="#FFC107"/>
+            <SolidColorBrush x:Key="BackgroundColor" Color="#F5F5F5"/>
+            <SolidColorBrush x:Key="SurfaceColor" Color="White"/>
+            <SolidColorBrush x:Key="TextPrimaryColor" Color="#1D1D1B"/>
+            <SolidColorBrush x:Key="TextSecondaryColor" Color="#808080"/>
+            <SolidColorBrush x:Key="BorderColor" Color="#E0E0E0"/>
+
+            --><!-- Drop Shadow Effect --><!--
+            <DropShadowEffect x:Key="ShadowEffect" BlurRadius="4" ShadowDepth="2" Opacity="0.15"/>
+        </ResourceDictionary>-->
+    </Application.Resources>
+</Application>
