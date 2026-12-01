@@ -189,20 +189,20 @@ namespace RED.View
                     {
                         SourcePath += "/";
                     }
-                    //Processed folder clearing
-                    string folderPath = SourcePath + "Processed" + BackSlashDel + CC;
+                    ////Processed folder clearing
+                    //string folderPath = SourcePath + "Processed" + BackSlashDel + CC;
+                    //var directoryInfo = new DirectoryInfo(folderPath);
+                    //var files = directoryInfo.GetFiles()
+                    //                         .Where(file => file.LastWriteTime < DateTime.Now.AddDays(BackupDays));
+
+                    //foreach (var file in files)
+                    //{
+                    //    file.Delete();
+                    //}
+                    //Duplicates folder clearing
+                    string folderPath = SourcePath + "Duplicates" + BackSlashDel + CC;
                     var directoryInfo = new DirectoryInfo(folderPath);
                     var files = directoryInfo.GetFiles()
-                                             .Where(file => file.LastWriteTime < DateTime.Now.AddDays(BackupDays));
-
-                    foreach (var file in files)
-                    {
-                        file.Delete();
-                    }
-                    //Duplicates folder clearing
-                    folderPath = SourcePath + "Duplicates" + BackSlashDel + CC;
-                    directoryInfo = new DirectoryInfo(folderPath);
-                    files = directoryInfo.GetFiles()
                                              .Where(file => file.LastWriteTime < DateTime.Now.AddDays(BackupDays));
 
                     foreach (var file in files)
@@ -444,6 +444,7 @@ namespace RED.View
         }
         private void ShowNotificationPopup(FileSystemEventArgs e, string[] FilePathSplit, string jsonString, int RenameCount)
         {
+            DeleteOlderFiles();
             ShowNotification(msg, FilePathSplit, RenameCount);
             Log.Information("Alert popup is displayed.");
             if (File.Exists(e.FullPath))
