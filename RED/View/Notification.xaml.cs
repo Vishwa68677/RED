@@ -98,21 +98,6 @@ namespace RED.View
                     _Alerts.Show();
                 }
             }
-            catch (DirectoryNotFoundException ex)
-            {
-                Log.Error(ex.ToString());
-                System.Windows.MessageBox.Show("Shared Folder Disconnected. Please connect it & restart the application.", "Shared Folder Access", MessageBoxButton.OK, MessageBoxImage.Information);
-            }
-            catch (ArgumentException ex)
-            {
-                Log.Error(ex.ToString());
-                System.Windows.MessageBox.Show("Shared Folder Disconnected. Please connect it & restart the application.", "Shared Folder Access", MessageBoxButton.OK, MessageBoxImage.Information);
-            }
-            catch (IOException ex)
-            {
-                Log.Error(ex.ToString());
-                System.Windows.MessageBox.Show("Shared Folder Disconnected. Please connect it & restart the application.", "Shared Folder Access", MessageBoxButton.OK, MessageBoxImage.Information);
-            }
             catch (System.Exception ex)
             {
                 Log.Error("Error: # {0} # {1} # {2}", SourcePath, CC, ex.ToString());
@@ -246,7 +231,7 @@ namespace RED.View
                     path = SourcePath;
                 else
                     path = SharedFolderPath;
-
+                Directory.CreateDirectory(path + BackSlashDel + "Resolved-Alerts");
                 if (Directory.Exists(path))
                 {
                     CreateWatcher(path);
@@ -255,6 +240,21 @@ namespace RED.View
                 {
                     RecreateWatcher();
                 }
+            }
+            catch (DirectoryNotFoundException ex)
+            {
+                Log.Error(ex.ToString());
+                System.Windows.MessageBox.Show("Shared Folder Disconnected. Please connect it & restart the application.", "Shared Folder Access", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (ArgumentException ex)
+            {
+                Log.Error(ex.ToString());
+                System.Windows.MessageBox.Show("Shared Folder Disconnected. Please connect it & restart the application.", "Shared Folder Access", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (IOException ex)
+            {
+                Log.Error(ex.ToString());
+                System.Windows.MessageBox.Show("Shared Folder Disconnected. Please connect it & restart the application.", "Shared Folder Access", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             catch (System.Exception ex)
             {
@@ -429,10 +429,6 @@ namespace RED.View
                     }
                 }
             }
-            catch (FileNotFoundException ex)
-            {
-                Log.Error("File disappeared before reading: {0}", ex.FileName);
-            }
             catch (IOException ex)
             {
                 Log.Error("File access issue: {0}", ex.Message);
@@ -444,7 +440,11 @@ namespace RED.View
         }
         private void ShowNotificationPopup(FileSystemEventArgs e, string[] FilePathSplit, string jsonString, int RenameCount)
         {
-            DeleteOlderFiles();
+            if (!File.Exists(SourcePath + BackSlashDel + "DBs" + BackSlashDel + "RED.db"))
+            {
+                throw new FileNotFoundException($"Database not found. Please restart the application once the database is available at the configured location.: {SourcePath + BackSlashDel + "DBs" + BackSlashDel + "RED.db"}");
+            }
+
             ShowNotification(msg, FilePathSplit, RenameCount);
             Log.Information("Alert popup is displayed.");
             if (File.Exists(e.FullPath))
@@ -462,9 +462,15 @@ namespace RED.View
                     DeleteFileWithRetry(e.FullPath);
                 }
             }
+            //DeleteOlderFiles();
         }
         private void MoveAsDuplicate(FileSystemEventArgs e, string[] FilePathSplit, string jsonString)
         {
+            if (!File.Exists(SourcePath + BackSlashDel + "DBs" + BackSlashDel + "RED.db"))
+            {
+                throw new FileNotFoundException($"Database not found. Please restart the application once the database is available at the configured location.: {SourcePath + BackSlashDel + "DBs" + BackSlashDel + "RED.db"}");
+            }
+
             if (File.Exists(FileFullPath))
             {
                 if (!File.Exists(SourcePath + BackSlashDel + "Duplicates\\" + CC + BackSlashDel + FilePathSplit[FilePathSplit.Length - 1]))
@@ -550,10 +556,6 @@ namespace RED.View
                         RenameAlertCount++;
                     }
                 }
-            }
-            catch (FileNotFoundException ex)
-            {
-                Log.Error("File disappeared before reading: {0}", ex.FileName);
             }
             catch (IOException ex)
             {
@@ -860,10 +862,8 @@ namespace RED.View
         //    DisposeWatcher();
         //    base.OnClosed(e);
         //}
-
-        protected override void OnClosed(EventArgs e)
+        public void CloseApplication(EventArgs e)
         {
-
             _networkTimer?.Change(Timeout.Infinite, Timeout.Infinite);
             _networkTimer?.Dispose();
             _networkTimer = null;
@@ -876,6 +876,10 @@ namespace RED.View
             DisposeWatcher();
 
             base.OnClosed(e);
+        }
+        protected override void OnClosed(EventArgs e)
+        {
+            CloseApplication(e);
         }
         private static string ReadFileWithRetry(string filePath)
         {

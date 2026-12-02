@@ -39,7 +39,12 @@ namespace RED.DataAccess
             string DbFileName = "RED.db";
             if (DbFileLocation != "") DbFileName = DbFileLocation + DbFileName;
 
-            connectionString = $"Data Source={DbFileName};Version=3;Default Timeout={DefaultDBTimeout}";
+            if (!File.Exists(DbFileName))
+            {
+                throw new FileNotFoundException($"Database not found. Please restart the application once the database is available at the configured location.: {DbFileName}");
+            }
+
+            connectionString = $"Data Source={DbFileName};Version=3;FailIfMissing=True;Default Timeout={DefaultDBTimeout}";
         }
 
         public static void CreateDatabase(string ControlCenter)

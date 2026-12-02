@@ -60,70 +60,92 @@ namespace RED.View
         }
         private void LoadSettings(string ReOpened)
         {
-            ValidationSharedFolderPath = ConfigurationManager.AppSettings["SharedFolderPath"];
-            ValidationDbFileLocation = ConfigurationManager.AppSettings["DbFileLocation"];
-            AdjustWindowWidth(ValidationDbFileLocation);
-            Directory.CreateDirectory(ValidationSharedFolderPath);
-            Directory.CreateDirectory(ValidationDbFileLocation);
-
-            DatabaseHelper.CreateDatabase("RED");
-            dbHelper1 = new DatabaseHelper("RED");
-            dbHelper1.CreateTable("comparison", "id INTEGER NOT NULL,wav1 VARCHAR(50) NOT NULL,wav2 VARCHAR(50) NOT NULL,form VARCHAR(20) NOT NULL," +
-                "control_center VARCHAR(20) NOT NULL,Operator VARCHAR(255),conversation1 VARCHAR,conversation2 VARCHAR,compare_table JSON,created_at VARCHAR," +
-                "processed_at double,comparison_type VARCHAR(8) NOT NULL,supervisor VARCHAR(30),status VARCHAR(9),action TEXT,filename TEXT,action_at VARCHAR,PRIMARY KEY(id)", ReOpened);
-            dbHelper1.CreateTable("configurations", "configid INTEGER NOT NULL,filesbackupdays INTEGER NOT NULL,isfilecleanupactive INTEGER NOT NULL,dbbackupdays INTEGER NOT NULL,isdbcleanupactive INTEGER NOT NULL,PRIMARY KEY(configid)",ReOpened);
-
-            objApConf = dbHelper1.GetConfigData("configurations", "filesbackupdays,isfilecleanupactive,dbbackupdays,isdbcleanupactive");
-
-            sharefolderTextBox.Text = ConfigurationManager.AppSettings["SharedFolderPath"];
-            dbLocTextBox.Text = ConfigurationManager.AppSettings["DbFileLocation"];
-
-            if (objApConf == null)
+            try
             {
-                ddTextBox.Text = ConfigurationManager.AppSettings["AlertFilesBackupDays"];
-                FileDeleteActive = Convert.ToBoolean(Convert.ToInt16(ConfigurationManager.AppSettings["IsFilesDeletionRequired"]));
-                dcTextBox.Text = ConfigurationManager.AppSettings["DbBackupDays"];
-                DataDeleteActive = Convert.ToBoolean(Convert.ToInt16(ConfigurationManager.AppSettings["IsDataDeletionRequired"]));
-            }
-            else
-            {
-                ddTextBox.Text = Convert.ToString(objApConf.filesbackupdays);
-                FileDeleteActive = Convert.ToBoolean(objApConf.isfilecleanupactive);
-                dcTextBox.Text = Convert.ToString(objApConf.dbbackupdays);
-                DataDeleteActive = Convert.ToBoolean(objApConf.isdbcleanupactive);
-            }
+                ValidationSharedFolderPath = ConfigurationManager.AppSettings["SharedFolderPath"];
+                ValidationDbFileLocation = ConfigurationManager.AppSettings["DbFileLocation"];
+                AdjustWindowWidth(ValidationDbFileLocation);
+                Directory.CreateDirectory(ValidationSharedFolderPath);
+                Directory.CreateDirectory(ValidationDbFileLocation);
 
-            if (FileDeleteActive) tb.IsChecked = true;
-            else tb.IsChecked = false;
+                DatabaseHelper.CreateDatabase("RED");
+                dbHelper1 = new DatabaseHelper("RED");
+                dbHelper1.CreateTable("comparison", "id INTEGER NOT NULL,wav1 VARCHAR(50) NOT NULL,wav2 VARCHAR(50) NOT NULL,form VARCHAR(20) NOT NULL," +
+                    "control_center VARCHAR(20) NOT NULL,Operator VARCHAR(255),conversation1 VARCHAR,conversation2 VARCHAR,compare_table JSON,created_at VARCHAR," +
+                    "processed_at double,comparison_type VARCHAR(8) NOT NULL,supervisor VARCHAR(30),status VARCHAR(9),action TEXT,filename TEXT,action_at VARCHAR,PRIMARY KEY(id)", ReOpened);
+                dbHelper1.CreateTable("configurations", "configid INTEGER NOT NULL,filesbackupdays INTEGER NOT NULL,isfilecleanupactive INTEGER NOT NULL,dbbackupdays INTEGER NOT NULL,isdbcleanupactive INTEGER NOT NULL,PRIMARY KEY(configid)", ReOpened);
 
-            if (DataDeleteActive) tbData.IsChecked = true;
-            else tbData.IsChecked = false;
+                objApConf = dbHelper1.GetConfigData("configurations", "filesbackupdays,isfilecleanupactive,dbbackupdays,isdbcleanupactive");
 
-            var selected = selControlCenter.Items.OfType<System.Windows.Controls.ComboBoxItem>().FirstOrDefault(i => i.Content.ToString() == (ConfigurationManager.AppSettings["CC"].ToUpper()).Replace(" ", ""));
-            selControlCenter.SelectedItem = selected;
-            if (ConfigurationManager.AppSettings["CC"].ToUpper().Trim() == "TC-SUPERVISOR")
-            {
-                ddTextBox.IsEnabled = true;
-                dcTextBox.IsEnabled = true;
-                spDataDelActive.IsEnabled = true;
-                spFileDelActive.IsEnabled = true;
-            }
-            else
-            {
-                ddTextBox.IsEnabled = false;
-                dcTextBox.IsEnabled = false;
-                spDataDelActive.IsEnabled = false;
-                spFileDelActive.IsEnabled = false;
-            }
+                sharefolderTextBox.Text = ConfigurationManager.AppSettings["SharedFolderPath"];
+                dbLocTextBox.Text = ConfigurationManager.AppSettings["DbFileLocation"];
 
-            if (ReOpened.ToUpper() == "YES")
-            {
-                selControlCenter.IsEnabled = false;
-                if (ConfigurationManager.AppSettings["CC"].ToUpper().Trim() != "TC-SUPERVISOR")
+                if (objApConf == null)
                 {
-                    btnSave.Visibility = Visibility.Hidden;
-                    btnCancel.Visibility = Visibility.Hidden;
+                    ddTextBox.Text = ConfigurationManager.AppSettings["AlertFilesBackupDays"];
+                    FileDeleteActive = Convert.ToBoolean(Convert.ToInt16(ConfigurationManager.AppSettings["IsFilesDeletionRequired"]));
+                    dcTextBox.Text = ConfigurationManager.AppSettings["DbBackupDays"];
+                    DataDeleteActive = Convert.ToBoolean(Convert.ToInt16(ConfigurationManager.AppSettings["IsDataDeletionRequired"]));
                 }
+                else
+                {
+                    ddTextBox.Text = Convert.ToString(objApConf.filesbackupdays);
+                    FileDeleteActive = Convert.ToBoolean(objApConf.isfilecleanupactive);
+                    dcTextBox.Text = Convert.ToString(objApConf.dbbackupdays);
+                    DataDeleteActive = Convert.ToBoolean(objApConf.isdbcleanupactive);
+                }
+
+                if (FileDeleteActive) tb.IsChecked = true;
+                else tb.IsChecked = false;
+
+                if (DataDeleteActive) tbData.IsChecked = true;
+                else tbData.IsChecked = false;
+
+                var selected = selControlCenter.Items.OfType<System.Windows.Controls.ComboBoxItem>().FirstOrDefault(i => i.Content.ToString() == (ConfigurationManager.AppSettings["CC"].ToUpper()).Replace(" ", ""));
+                selControlCenter.SelectedItem = selected;
+                if (ConfigurationManager.AppSettings["CC"].ToUpper().Trim() == "TC-SUPERVISOR")
+                {
+                    ddTextBox.IsEnabled = true;
+                    dcTextBox.IsEnabled = true;
+                    spDataDelActive.IsEnabled = true;
+                    spFileDelActive.IsEnabled = true;
+                }
+                else
+                {
+                    ddTextBox.IsEnabled = false;
+                    dcTextBox.IsEnabled = false;
+                    spDataDelActive.IsEnabled = false;
+                    spFileDelActive.IsEnabled = false;
+                }
+
+                if (ReOpened.ToUpper() == "YES")
+                {
+                    selControlCenter.IsEnabled = false;
+                    if (ConfigurationManager.AppSettings["CC"].ToUpper().Trim() != "TC-SUPERVISOR")
+                    {
+                        btnSave.Visibility = Visibility.Hidden;
+                        btnCancel.Visibility = Visibility.Hidden;
+                    }
+                }
+            }
+            catch (DirectoryNotFoundException ex)
+            {
+                Log.Error(ex.ToString());
+                System.Windows.MessageBox.Show("Shared Folder Disconnected. Please connect it & restart the application.", "Shared Folder Access", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (ArgumentException ex)
+            {
+                Log.Error(ex.ToString());
+                System.Windows.MessageBox.Show("Shared Folder Disconnected. Please connect it & restart the application.", "Shared Folder Access", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (IOException ex)
+            {
+                Log.Error(ex.ToString());
+                System.Windows.MessageBox.Show("Shared Folder Disconnected. Please connect it & restart the application.", "Shared Folder Access", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (System.Exception ex)
+            {
+                Log.Error(ex.ToString());
             }
         }
 

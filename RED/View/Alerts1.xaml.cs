@@ -855,12 +855,12 @@ namespace RED
         {
             try
             {
-                DatabaseHelper.CreateDatabase("RED");
+                //DatabaseHelper.CreateDatabase("RED");
                 dbHelper = new DatabaseHelper("RED");
-                dbHelper.CreateTable("comparison", "id INTEGER NOT NULL,wav1 VARCHAR(50) NOT NULL,wav2 VARCHAR(50) NOT NULL,form VARCHAR(20) NOT NULL," +
-                        "control_center VARCHAR(20) NOT NULL,Operator VARCHAR(255),conversation1 VARCHAR,conversation2 VARCHAR,compare_table JSON,created_at VARCHAR," +
-                        "processed_at double,comparison_type VARCHAR(8) NOT NULL,supervisor VARCHAR(30),status VARCHAR(9),action TEXT,filename TEXT,action_at VARCHAR,PRIMARY KEY(id)", "yes");
-                dbHelper.CreateTable("configurations", "configid INTEGER NOT NULL,filesbackupdays INTEGER NOT NULL,isfilecleanupactive INTEGER NOT NULL,dbbackupdays INTEGER NOT NULL,isdbcleanupactive INTEGER NOT NULL,PRIMARY KEY(configid)", "yes");
+                //dbHelper.CreateTable("comparison", "id INTEGER NOT NULL,wav1 VARCHAR(50) NOT NULL,wav2 VARCHAR(50) NOT NULL,form VARCHAR(20) NOT NULL," +
+                //        "control_center VARCHAR(20) NOT NULL,Operator VARCHAR(255),conversation1 VARCHAR,conversation2 VARCHAR,compare_table JSON,created_at VARCHAR," +
+                //        "processed_at double,comparison_type VARCHAR(8) NOT NULL,supervisor VARCHAR(30),status VARCHAR(9),action TEXT,filename TEXT,action_at VARCHAR,PRIMARY KEY(id)", "yes");
+                //dbHelper.CreateTable("configurations", "configid INTEGER NOT NULL,filesbackupdays INTEGER NOT NULL,isfilecleanupactive INTEGER NOT NULL,dbbackupdays INTEGER NOT NULL,isdbcleanupactive INTEGER NOT NULL,PRIMARY KEY(configid)", "yes");
                 txtCurrentSearch.Text = "";
                 txtPastSearch.Text = "";
                 LoadAlertsTabData(this.selCCValue.SelectedItem.ToString(), "no");
@@ -884,7 +884,7 @@ namespace RED
             }
             catch (System.Exception ex)
             {
-                Log.Error("Error: {0} {1}", ex.ToString(), this.selCCValue.SelectedItem.ToString().Trim());
+                Log.Error("Error: {0}", ex.ToString());
             }
         }
         private void btnShowError_Click(object sender, RoutedEventArgs e)
