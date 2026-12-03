@@ -98,6 +98,21 @@ namespace RED.View
                     _Alerts.Show();
                 }
             }
+            catch (DirectoryNotFoundException ex)
+            {
+                Log.Error(ex.ToString());
+                System.Windows.MessageBox.Show("Shared Folder Disconnected. Please connect it & restart the application.", "Shared Folder Access", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (ArgumentException ex)
+            {
+                Log.Error(ex.ToString());
+                System.Windows.MessageBox.Show("Shared Folder Disconnected. Please connect it & restart the application.", "Shared Folder Access", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (IOException ex)
+            {
+                Log.Error(ex.ToString());
+                System.Windows.MessageBox.Show("Shared Folder Disconnected. Please connect it & restart the application.", "Shared Folder Access", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
             catch (System.Exception ex)
             {
                 Log.Error("Error: # {0} # {1} # {2}", SourcePath, CC, ex.ToString());
