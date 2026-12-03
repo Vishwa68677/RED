@@ -68,6 +68,17 @@ namespace RED.View
                 Directory.CreateDirectory(ValidationSharedFolderPath);
                 Directory.CreateDirectory(ValidationDbFileLocation);
 
+                if (ValidationDbFileLocation.Contains("\\") && !ValidationDbFileLocation.EndsWith("\\"))
+                {
+                    ValidationDbFileLocation += "\\";
+                }
+
+
+                if (ValidationDbFileLocation.Contains("/") && !ValidationDbFileLocation.EndsWith("/"))
+                {
+                    ValidationDbFileLocation += "/";
+                }
+
                 DatabaseHelper.CreateDatabase("RED");
                 dbHelper1 = new DatabaseHelper("RED");
                 dbHelper1.CreateTable("comparison", "id INTEGER NOT NULL,wav1 VARCHAR(50) NOT NULL,wav2 VARCHAR(50) NOT NULL,form VARCHAR(20) NOT NULL," +
@@ -140,8 +151,8 @@ namespace RED.View
             }
             catch (IOException ex)
             {
-                Log.Error(ex.ToString());
-                System.Windows.MessageBox.Show("Shared Folder Disconnected. Please connect it & restart the application.", "Shared Folder Access", MessageBoxButton.OK, MessageBoxImage.Information);
+                Log.Error($"Database not found. Please verify that the shared folder ({ValidationDbFileLocation + "RED.db"}) is connected. If it is connected, restart the application once the database is available. If not, reconnect the shared folder and restart the application.");
+                System.Windows.MessageBox.Show($"Database not found. Please verify that the shared folder ({ValidationDbFileLocation + "RED.db"}) is connected. If it is connected, restart the application once the database is available. If not, reconnect the shared folder and restart the application.", "Shared Folder & Database Access", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             catch (System.Exception ex)
             {

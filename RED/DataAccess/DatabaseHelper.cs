@@ -9,6 +9,7 @@ using System.Data.SQLite;
 using System.IO;
 using System.Runtime.Remoting.Messaging;
 using System.Text.Json;
+using System.Windows;
 using System.Windows.Markup;
 using static RED.ViewModel.AlertViewModel;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
@@ -41,7 +42,7 @@ namespace RED.DataAccess
 
             if (!File.Exists(DbFileName))
             {
-                throw new FileNotFoundException($"Database not found. Please restart the application once the database is available at the configured location.: {DbFileName}");
+                throw new FileNotFoundException($"Database not found. Please restart the application once the database is available at the configured location: {DbFileName}.");
             }
 
             connectionString = $"Data Source={DbFileName};Version=3;FailIfMissing=True;Default Timeout={DefaultDBTimeout}";

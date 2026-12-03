@@ -40,7 +40,7 @@ namespace RED.View
     public partial class Notification : Window
     {
         private DatabaseHelper dbHelper;
-        string SourcePath = ConfigurationManager.AppSettings["SharedFolderPath"], CC = "", strController = "", strDriver = "", strEpf="", FileFullPath = "", BackSlashDel = "\\", path="";
+        string SourcePath = ConfigurationManager.AppSettings["SharedFolderPath"], CC = "", strController = "", strDriver = "", strEpf="", FileFullPath = "", BackSlashDel = "\\", path="", DbFileLocation = ConfigurationManager.AppSettings["DbFileLocation"];
         Model.AlertDetails.Conversation msg = new Model.AlertDetails.Conversation(); DataTable dtPopup;
         int RenameAlertCount = 1;
         private string ControlCentre = "System.Windows.Controls.ComboBoxItem: West";
@@ -64,6 +64,16 @@ namespace RED.View
             try
             {
                 InitializeComponent();
+                if (DbFileLocation.Contains("\\") && !DbFileLocation.EndsWith("\\"))
+                {
+                    DbFileLocation += "\\";
+                }
+
+
+                if (DbFileLocation.Contains("/") && !DbFileLocation.EndsWith("/"))
+                {
+                    DbFileLocation += "/";
+                }
                 var assembly = Assembly.GetExecutingAssembly();
                 using (Stream iconStream = assembly.GetManifestResourceStream("RED.Resources.trains_icon.ico"))
                 {
@@ -98,21 +108,21 @@ namespace RED.View
                     _Alerts.Show();
                 }
             }
-            catch (DirectoryNotFoundException ex)
-            {
-                Log.Error(ex.ToString());
-                System.Windows.MessageBox.Show("Shared Folder Disconnected. Please connect it & restart the application.", "Shared Folder Access", MessageBoxButton.OK, MessageBoxImage.Information);
-            }
-            catch (ArgumentException ex)
-            {
-                Log.Error(ex.ToString());
-                System.Windows.MessageBox.Show("Shared Folder Disconnected. Please connect it & restart the application.", "Shared Folder Access", MessageBoxButton.OK, MessageBoxImage.Information);
-            }
-            catch (IOException ex)
-            {
-                Log.Error(ex.ToString());
-                System.Windows.MessageBox.Show("Shared Folder Disconnected. Please connect it & restart the application.", "Shared Folder Access", MessageBoxButton.OK, MessageBoxImage.Information);
-            }
+            //catch (DirectoryNotFoundException ex)
+            //{
+            //    Log.Error(ex.ToString());
+            //    System.Windows.MessageBox.Show("Shared Folder Disconnected. Please connect it & restart the application.", "Shared Folder Access", MessageBoxButton.OK, MessageBoxImage.Information);
+            //}
+            //catch (ArgumentException ex)
+            //{
+            //    Log.Error(ex.ToString());
+            //    System.Windows.MessageBox.Show(ex.ToString(), "Shared Folder Access", MessageBoxButton.OK, MessageBoxImage.Information);
+            //}
+            //catch (IOException ex)
+            //{
+            //    Log.Error($"Database not found. Please verify that the shared folder ({DbFileLocation + "RED.db"}) is connected. If it is connected, restart the application once the database is available. If not, reconnect the shared folder and restart the application.");
+            //    //System.Windows.MessageBox.Show($"Database not found. Please verify that the shared folder ({DbFileLocation + "RED.db"}) is connected. If it is connected, restart the application once the database is available. If not, reconnect the shared folder and restart the application.", "Shared Folder & Database Access", MessageBoxButton.OK, MessageBoxImage.Information);
+            //}
             catch (System.Exception ex)
             {
                 Log.Error("Error: # {0} # {1} # {2}", SourcePath, CC, ex.ToString());
@@ -256,21 +266,21 @@ namespace RED.View
                     RecreateWatcher();
                 }
             }
-            catch (DirectoryNotFoundException ex)
-            {
-                Log.Error(ex.ToString());
-                System.Windows.MessageBox.Show("Shared Folder Disconnected. Please connect it & restart the application.", "Shared Folder Access", MessageBoxButton.OK, MessageBoxImage.Information);
-            }
-            catch (ArgumentException ex)
-            {
-                Log.Error(ex.ToString());
-                System.Windows.MessageBox.Show("Shared Folder Disconnected. Please connect it & restart the application.", "Shared Folder Access", MessageBoxButton.OK, MessageBoxImage.Information);
-            }
-            catch (IOException ex)
-            {
-                Log.Error(ex.ToString());
-                System.Windows.MessageBox.Show("Shared Folder Disconnected. Please connect it & restart the application.", "Shared Folder Access", MessageBoxButton.OK, MessageBoxImage.Information);
-            }
+            //catch (DirectoryNotFoundException ex)
+            //{
+            //    Log.Error(ex.ToString());
+            //    System.Windows.MessageBox.Show("Shared Folder Disconnected. Please connect it & restart the application.", "Shared Folder Access", MessageBoxButton.OK, MessageBoxImage.Information);
+            //}
+            //catch (ArgumentException ex)
+            //{
+            //    Log.Error(ex.ToString());
+            //    System.Windows.MessageBox.Show("Shared Folder Disconnected. Please connect it & restart the application.", "Shared Folder Access", MessageBoxButton.OK, MessageBoxImage.Information);
+            //}
+            //catch (IOException ex)
+            //{
+            //    Log.Error($"Database not found. Please verify that the shared folder ({DbFileLocation + "RED.db"}) is connected. If it is connected, restart the application once the database is available. If not, reconnect the shared folder and restart the application.");
+            //    //System.Windows.MessageBox.Show($"Database not found. Please verify that the shared folder ({DbFileLocation + "RED.db"}) is connected. If it is connected, restart the application once the database is available. If not, reconnect the shared folder and restart the application.", "Shared Folder & Database Access", MessageBoxButton.OK, MessageBoxImage.Information);
+            //}
             catch (System.Exception ex)
             {
                 Log.Error(ex.ToString());
@@ -455,9 +465,9 @@ namespace RED.View
         }
         private void ShowNotificationPopup(FileSystemEventArgs e, string[] FilePathSplit, string jsonString, int RenameCount)
         {
-            if (!File.Exists(SourcePath + BackSlashDel + "DBs" + BackSlashDel + "RED.db"))
+            if (!File.Exists(DbFileLocation + "RED.db"))
             {
-                throw new FileNotFoundException($"Database not found. Please restart the application once the database is available at the configured location.: {SourcePath + BackSlashDel + "DBs" + BackSlashDel + "RED.db"}");
+                throw new FileNotFoundException($"Database not found. Please restart the application once the database is available at the configured location: {DbFileLocation + "RED.db"}.");
             }
 
             ShowNotification(msg, FilePathSplit, RenameCount);
@@ -481,9 +491,9 @@ namespace RED.View
         }
         private void MoveAsDuplicate(FileSystemEventArgs e, string[] FilePathSplit, string jsonString)
         {
-            if (!File.Exists(SourcePath + BackSlashDel + "DBs" + BackSlashDel + "RED.db"))
+            if (!File.Exists(DbFileLocation + "RED.db"))
             {
-                throw new FileNotFoundException($"Database not found. Please restart the application once the database is available at the configured location.: {SourcePath + BackSlashDel + "DBs" + BackSlashDel + "RED.db"}");
+                throw new FileNotFoundException($"Database not found. Please restart the application once the database is available at the configured location: {DbFileLocation + "RED.db"}.");
             }
 
             if (File.Exists(FileFullPath))
