@@ -151,8 +151,8 @@ namespace RED.View
             }
             catch (IOException ex)
             {
-                Log.Error($"Database not found. Please verify that the shared folder ({ValidationDbFileLocation + "RED.db"}) is connected. If it is connected, restart the application once the database is available. If not, reconnect the shared folder and restart the application.");
-                System.Windows.MessageBox.Show($"Database not found. Please verify that the shared folder ({ValidationDbFileLocation + "RED.db"}) is connected. If it is connected, restart the application once the database is available. If not, reconnect the shared folder and restart the application.", "Shared Folder & Database Access", MessageBoxButton.OK, MessageBoxImage.Information);
+                Log.Error($"Database not found. Please restart the application once the database is available at the configured location: {ValidationDbFileLocation + "RED.db"}.");
+                System.Windows.MessageBox.Show($"Database not found. Please restart the application once the database is available at the configured location: {ValidationDbFileLocation + "RED.db"}.", "Shared Folder & Database Access", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             catch (System.Exception ex)
             {

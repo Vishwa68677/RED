@@ -196,6 +196,24 @@
         "Entry"
         {
         "MsmKey" = "8:_133EAB8E6456AE57D0696C70EF95E33F"
+        "OwnerKey" = "8:_C6F95AA59F8EB48E3D8A85C463DB1F99"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_133EAB8E6456AE57D0696C70EF95E33F"
+        "OwnerKey" = "8:_8BBD3BC420CF014E3C98588856AFD59C"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_133EAB8E6456AE57D0696C70EF95E33F"
+        "OwnerKey" = "8:_61C1B41ED7128027E148E3499EAF1538"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_133EAB8E6456AE57D0696C70EF95E33F"
         "OwnerKey" = "8:_BBC6A05B7F5A45779E5A240DA7377367"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -256,6 +274,12 @@
         "Entry"
         {
         "MsmKey" = "8:_1DF7DBA2624BDF61BE6B4023A28E6BE5"
+        "OwnerKey" = "8:_2524081CE6CB36C02204876D06B269B0"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_1DF7DBA2624BDF61BE6B4023A28E6BE5"
         "OwnerKey" = "8:_0F984F627F214151B3B30ECB41EB6ED4"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -269,6 +293,18 @@
         {
         "MsmKey" = "8:_1F70520CEED31710A39FD22149B09CF1"
         "OwnerKey" = "8:_BBC6A05B7F5A45779E5A240DA7377367"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_1F70520CEED31710A39FD22149B09CF1"
+        "OwnerKey" = "8:_BB7734DDFE37540C47B54CBDB94B1057"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_1F70520CEED31710A39FD22149B09CF1"
+        "OwnerKey" = "8:_61C1B41ED7128027E148E3499EAF1538"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -953,6 +989,12 @@
         {
         "MsmKey" = "8:_2FCC867DBB893F82B765E2C50700F74F"
         "OwnerKey" = "8:_BBC6A05B7F5A45779E5A240DA7377367"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_2FCC867DBB893F82B765E2C50700F74F"
+        "OwnerKey" = "8:_0B4F6862FB1D8D9F0DD45583328EB02B"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -1715,6 +1757,12 @@
         {
         "MsmKey" = "8:_4B2BEB8CB9B52B66ADA7F1380507CCF7"
         "OwnerKey" = "8:_BBC6A05B7F5A45779E5A240DA7377367"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_4B2BEB8CB9B52B66ADA7F1380507CCF7"
+        "OwnerKey" = "8:_1DF7DBA2624BDF61BE6B4023A28E6BE5"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -3933,18 +3981,6 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_B47759872AA1EC1F55F0DC358242132C"
-        "OwnerKey" = "8:_8BBD3BC420CF014E3C98588856AFD59C"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_B47759872AA1EC1F55F0DC358242132C"
-        "OwnerKey" = "8:_C6F95AA59F8EB48E3D8A85C463DB1F99"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
         "MsmKey" = "8:_B4BAB64D5095FAFC688D7B66E46DB410"
         "OwnerKey" = "8:_59EC2CA14A25AE32F1DDAF79E8427DBD"
         "MsmSig" = "8:_UNDEFINED"
@@ -4240,6 +4276,18 @@
         "Entry"
         {
         "MsmKey" = "8:_D6C8AE7A28E46C93B81036FAF261E2DE"
+        "OwnerKey" = "8:_61C1B41ED7128027E148E3499EAF1538"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_D6C8AE7A28E46C93B81036FAF261E2DE"
+        "OwnerKey" = "8:_1DF7DBA2624BDF61BE6B4023A28E6BE5"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_D6C8AE7A28E46C93B81036FAF261E2DE"
         "OwnerKey" = "8:_0F984F627F214151B3B30ECB41EB6ED4"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -4277,6 +4325,24 @@
         {
         "MsmKey" = "8:_D8AC05EE9F83A9EEF1558067176C652B"
         "OwnerKey" = "8:_D6C8AE7A28E46C93B81036FAF261E2DE"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_D8AC05EE9F83A9EEF1558067176C652B"
+        "OwnerKey" = "8:_BB7734DDFE37540C47B54CBDB94B1057"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_D8AC05EE9F83A9EEF1558067176C652B"
+        "OwnerKey" = "8:_6CF30C0C31A1A71C0BC4FBBA27AF9613"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_D8AC05EE9F83A9EEF1558067176C652B"
+        "OwnerKey" = "8:_61C1B41ED7128027E148E3499EAF1538"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -4871,6 +4937,12 @@
         {
         "MsmKey" = "8:_ED2C811369AE8A8ACD54BBCB74EF1927"
         "OwnerKey" = "8:_BBC6A05B7F5A45779E5A240DA7377367"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_ED2C811369AE8A8ACD54BBCB74EF1927"
+        "OwnerKey" = "8:_61C1B41ED7128027E148E3499EAF1538"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -5501,6 +5573,30 @@
         {
         "MsmKey" = "8:_FF2AE9F5AAB4F8C239DBD60209AF8B1C"
         "OwnerKey" = "8:_BBC6A05B7F5A45779E5A240DA7377367"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_FF2AE9F5AAB4F8C239DBD60209AF8B1C"
+        "OwnerKey" = "8:_BB7734DDFE37540C47B54CBDB94B1057"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_FF2AE9F5AAB4F8C239DBD60209AF8B1C"
+        "OwnerKey" = "8:_6CF30C0C31A1A71C0BC4FBBA27AF9613"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_FF2AE9F5AAB4F8C239DBD60209AF8B1C"
+        "OwnerKey" = "8:_61C1B41ED7128027E148E3499EAF1538"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_FF2AE9F5AAB4F8C239DBD60209AF8B1C"
+        "OwnerKey" = "8:_1DF7DBA2624BDF61BE6B4023A28E6BE5"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -6245,12 +6341,6 @@
         {
         "MsmKey" = "8:_UNDEFINED"
         "OwnerKey" = "8:_8BBD3BC420CF014E3C98588856AFD59C"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_UNDEFINED"
-        "OwnerKey" = "8:_B47759872AA1EC1F55F0DC358242132C"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -7622,7 +7712,7 @@
             {
             "AssemblyRegister" = "3:1"
             "AssemblyIsInGAC" = "11:FALSE"
-            "AssemblyAsmDisplayName" = "8:RED, Version=1.0.0.0, Culture=neutral, processorArchitecture=AMD64"
+            "AssemblyAsmDisplayName" = "8:RED, Version=7.0.1.1, Culture=neutral, processorArchitecture=AMD64"
                 "ScatterAssemblies"
                 {
                     "_0F984F627F214151B3B30ECB41EB6ED4"
@@ -12970,37 +13060,6 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
-            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_B47759872AA1EC1F55F0DC358242132C"
-            {
-            "AssemblyRegister" = "3:1"
-            "AssemblyIsInGAC" = "11:TRUE"
-            "AssemblyAsmDisplayName" = "8:System.Numerics.Vectors, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
-                "ScatterAssemblies"
-                {
-                    "_B47759872AA1EC1F55F0DC358242132C"
-                    {
-                    "Name" = "8:System.Numerics.Vectors.dll"
-                    "Attributes" = "3:512"
-                    }
-                }
-            "SourcePath" = "8:System.Numerics.Vectors.dll"
-            "TargetName" = "8:"
-            "Tag" = "8:"
-            "Folder" = "8:_9E9CCC929056434E8035186597F228B3"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:TRUE"
-            "IsolateTo" = "8:"
-            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_B4BAB64D5095FAFC688D7B66E46DB410"
             {
             "AssemblyRegister" = "3:1"
@@ -15174,15 +15233,15 @@
         {
         "Name" = "8:Microsoft Visual Studio"
         "ProductName" = "8:RED"
-        "ProductCode" = "8:{CADAB916-8C75-40B5-ADF2-4B40F43C478E}"
-        "PackageCode" = "8:{E8140405-C19A-451A-B4CC-D9E6511A4B03}"
+        "ProductCode" = "8:{7C7F262F-3F51-475F-A2F7-8E14B51C9E90}"
+        "PackageCode" = "8:{689F3B2C-95AA-40D1-9F5F-C2C11C6198DF}"
         "UpgradeCode" = "8:{7F5C9FCB-BC45-4983-8226-7484EE6701C9}"
         "AspNetVersion" = "8:4.0.30319.0"
         "RestartWWWService" = "11:FALSE"
         "RemovePreviousVersions" = "11:FALSE"
         "DetectNewerInstalledVersion" = "11:TRUE"
         "InstallAllUsers" = "11:FALSE"
-        "ProductVersion" = "8:7.0.1"
+        "ProductVersion" = "8:7.0.101"
         "Manufacturer" = "8:cyient"
         "ARPHELPTELEPHONE" = "8:"
         "ARPHELPLINK" = "8:"
